@@ -1,103 +1,88 @@
- # SAVE TO THE CLOUD
- URL : http://www.savetothecloud.com/
- 
- 
- ![cloud 1](https://user-images.githubusercontent.com/31361652/31910363-1812395e-b7f2-11e7-98b6-4281bf053239.PNG)
-   
-   # PROJECT IDEA
+# Save to the Cloud ☁️
 
-   * ‘Save To the Cloud’ is a full stack web application that mainly deals with storing and saving files by leveraging cloud infrastructure.
-   * This application focuses on CRUD operations on all the files that are uploaded by the user. 
-   * The main objective of this project was to optimize file stack by using API to upload, retrieve, delete and store files in S3 and accelerate speed and performance. 
-   * This application lets you to have a private account for all your file storage and access it whenever its needed.
-   
-   # FEATURES OF THIS APPLICATION
-   
-   SAVE TO THE CLOUD can be accessed via domain name : http://www.savetothecloud.com. Compatible both in Desktop and Smartphones.
-   
-  The list of features provided by the application are as follows:
-  * SIGNUP Page: For a NEW USER to enter all relevant information which is collected and
-stored in database.
-![cloud2](https://user-images.githubusercontent.com/31361652/31910378-26cf0936-b7f2-11e7-9389-d0db40925d7d.PNG)
-  * LOGIN Page: For an EXISTING USER to log in with available credentials and access the
-application.
-![cloud 1](https://user-images.githubusercontent.com/31361652/31910363-1812395e-b7f2-11e7-98b6-4281bf053239.PNG)
-  * ABOUT ME Page: For user details and general hobbies and details about user.
-  ![cloud 3](https://user-images.githubusercontent.com/31361652/31910388-2bde37b2-b7f2-11e7-8dee-e1475c5761a4.PNG)
-  * UPLOAD OPTION: For the user to upload files for storage in Amazon S3.
-  ![cloud 5](https://user-images.githubusercontent.com/31361652/31910397-347c839c-b7f2-11e7-821f-1b7549361749.PNG)
-  * RETRIEVE ALL FILES OPTION: to retrieve any previously uploaded file
-  * DELETE OPTION: To delete files no longer required by user.
-  * UPDATE OPTION: To update already uploaded files. The application will redirect users to
-upload a new files again with the update / revision.
-  * Application displays the following in ‘Retrieve’ page.
-     
-     • User’s First Name
-     
-     • User’s Last Name
-     
-     • File Upload Time
-     
-     • File Name/ Description
-     
-     • File Update Time
-     ![cloud 6](https://user-images.githubusercontent.com/31361652/31910403-3840a4cc-b7f2-11e7-95e9-8a6b76c42370.PNG)
-   
- * Resources Page : User can find links to all the technology used in this application.
- ![cloud 8](https://user-images.githubusercontent.com/31361652/31910737-580b3794-b7f3-11e7-8af5-4620fdd4bd8a.PNG)
- * Link to users Facebook, linkedin, gmail and other social media account in a click away.
- ![about](https://user-images.githubusercontent.com/31361652/31915431-4aa516fa-b803-11e7-83ed-9eb78a285173.PNG)
- 
- # ARCHITECTURE DIGRAM FOR THIS PROJECT
- 
- ![savetothecloud](https://user-images.githubusercontent.com/31361652/31912751-c4153b82-b7f9-11e7-84a1-ac1c00bd9ba2.jpg)
+A full-stack cloud file management web application built on AWS infrastructure. Users can securely upload, retrieve, update, and delete files stored in Amazon S3 — with a private account system and a clean responsive interface.
 
+[![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat&logo=amazonaws&logoColor=white)](https://aws.amazon.com)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![AngularJS](https://img.shields.io/badge/AngularJS-E23237?style=flat&logo=angularjs&logoColor=white)](https://angularjs.org)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)](https://mysql.com)
 
+---
 
-# PREREQUISITES :
+## What it does
 
-* Create an amazon account and navigate to console in AMAZON AWS.
-* Create a bucket in S3 and upload files and check for configuration in S3 and set lifecycle (S3->S3IA->Glacier).
-* Link your S3 bucket with Cloudfront to offload traffic on S3 bucket.
-* This application is deployed in Elastic Beanstalk environment, where it creates an environment by triggering EC2 instance, Auto Scaling group to  maintain availability during outage, Elastic load balancing to make sure load on instances are distributed and Amazon RDS(MySQL) as a database.
-* Cloud watch alarms are set to check for healthy state of instances.
-* Lambda Function to receiver cloud watch alerts and send out notification to the user
-regarding the event.
-* Kindly refer (https://aws.amazon.com/documentation/) for more details about every configuration. 
+- **Upload files** to Amazon S3 with a single click
+- **Retrieve, update, and delete** previously uploaded files
+- **Private accounts** — each user only sees their own files
+- **Responsive UI** — works on desktop and mobile
+- Displays upload time, file name, update history per file
 
+---
 
-# LIST OF REQUIRED SOFTWARE:
+## Architecture
 
-1. FRONT END: ANGULAR JS, MATERIALIZE (Model, view, controller java script)
-2. SERVER SIDE: NODE JS, EXPRESS JS, MULTER, AWS-SDK
-3. DATABASE: AMAZON RDS(MYSQL)
-4. AMAZON CLOUD INFRASTRUCTURE (Elastic beanstalk, Cloudwatch, SNS, lambda etc.)
+```
+User → AngularJS Frontend
+     → Node.js / Express.js Backend
+     → Amazon S3 (file storage)
+     → Amazon RDS MySQL (user data)
+     → Elastic Beanstalk (deployment)
+     → CloudFront (CDN)
+     → CloudWatch + Lambda (monitoring & alerts)
+```
 
-FRONT END-
-* ANGULAR JS(Model,view, controller) and MATERIALIZE is used for front end. CSS is used for fancy structuring of user interface.
+**AWS services used:** S3, EC2, Elastic Beanstalk, RDS (MySQL), CloudFront, CloudWatch, SNS, Lambda, Auto Scaling, Elastic Load Balancing
 
-SERVER SIDE-
-* Nodejs and Expressjs is used for back end functionality along with AWS-SDK for various functions like putObject, Getobject, ListObject etc in S3.
+---
 
-DATABASE- 
-* Mysql relational database is used to store and retrieve user data. This service is provided my Amazon RDS as PAAS.
-* "tables" are created in database for tracking user firstname, lastname and other records.
+## Tech stack
 
-# INSTRUCTIONS TO SET UP PROJECT LOCALLY :
+| Layer | Technology |
+|---|---|
+| Frontend | AngularJS (MVC), Materialize CSS |
+| Backend | Node.js, Express.js, Multer, AWS SDK |
+| Database | Amazon RDS (MySQL) |
+| Storage | Amazon S3 |
+| Deployment | Elastic Beanstalk, EC2, Auto Scaling |
+| Monitoring | CloudWatch, SNS, Lambda |
 
-* Clone the above project into your local repository (Clone link :https://github.com/AnuradhaIyer/AWS-cloud-project.git) 
-* Go to the folder where the project is cloned, check for package.json file where all the dependencies for the project is mentioned.
-* Install node.js in your system. Link for iinstalling- (https://nodejs.org/en/).
-* We have included "aws-sdk" for accessing S3 from amazon, so kindly add that as a dependency in package.json file.
-* Server.js contains the backend/server side logic in this application.
-* Front end functionality is written in Angular JS (Refer "views" folder in the above prohject)
-* To run this project, go to the folder where files for this project is available--> open gitbash/cmd-->run "npm install" to install all node modules locally. To start the server, type command "node server js". Application will run in the portr mentioned in the code. Ex: "localhost:8081/"
-* Use sublime or notepad++ for editing code and start the server after editing.
+---
 
+## Running locally
 
+```bash
+# Clone the repo
+git clone https://github.com/blitztarun/AWS-cloud-project.git
+cd AWS-cloud-project
 
+# Install dependencies
+npm install
 
+# Start the server
+node server.js
+# App runs at http://localhost:8081
+```
 
+**Prerequisites:**
+- Node.js installed
+- AWS account with an S3 bucket configured
+- Amazon RDS MySQL instance set up
+- Add your AWS credentials and bucket name to `config.json`
 
+---
 
+## Key features
 
+- Full CRUD operations on user-uploaded files
+- S3 lifecycle management (S3 → S3-IA → Glacier)
+- CloudWatch alarms with Lambda-triggered SNS notifications
+- Auto Scaling group ensures availability during outages
+- Elastic Load Balancing distributes traffic across EC2 instances
+
+---
+
+## Author
+
+**Tarun Naga Sai Garlapati**  
+AI Analyst @ Cialfor Research Labs · B.Tech CSE @ GCET  
+[Portfolio](https://tarun-portfolio-kohl.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/garlapatitarun) · [Email](mailto:22r11a6949@gcet.edu.in)
